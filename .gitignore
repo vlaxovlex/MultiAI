@@ -1,0 +1,16 @@
+.vs/
+.idea/
+bin/
+obj/
+artifacts/
+*.user
+*.suo
+*.zip
+*.log
+.env
+.env.*
+webview/
+*.WebView2/
+desktop-history.json
+desktop-session.json
+workspace.json

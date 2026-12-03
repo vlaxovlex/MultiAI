@@ -1,0 +1,59 @@
+[
+  {
+    "Id": "chatgpt",
+    "Name": "ChatGPT",
+    "Home": "https://chatgpt.com/",
+    "Conversation": "\\/(?:c|w|work)\\/[0-9a-f-]{36}\\/?$",
+    "Selectors": "{...{\"id\":\"chatgpt\",\"picker\":[\"button[data-composer-navigation-target=\\\"reasoning\\\"]\",\"button[data-codex-intelligence-trigger]\",\"button[aria-label=\\\"Select ChatGPT model\\\"]\",\"button[aria-label=\\\"Выбрать модель ChatGPT\\\"]\",\"button[data-testid=\\\"model-switcher-dropdown-button\\\"]\",\"button[data-testid=\\\"model-picker-trigger\\\"]\"],\"input\":[\"#prompt-textarea[contenteditable=true]\",\"textarea#prompt-textarea\",\"form[data-chatgpt-composer] [contenteditable=true]\"],\"send\":[\"button[data-testid=\\\"send-button\\\"]\",\"#composer-submit-button\",\"button[data-testid=\\\"composer-send-button\\\"]\",\"button[aria-label=\\\"Send message\\\"]\",\"button[aria-label=\\\"Отправить сообщение\\\"]\",\"button[type=\\\"submit\\\"]\"],\"stop\":[\"button[data-testid=\\\"stop-button\\\"]\",\"form button[aria-label*=\\\"Stop\\\" i]\",\"form button[aria-label*=\\\"Останов\\\" i]\"],\"userMsg\":\"[data-message-author-role=\\\"user\\\"], [data-turn=\\\"user\\\"]\"},pickerText:/\\b(?:sol|astra|luna|gpt[-\\s]?\\d)/i,workTab:/^(?:work|chatgpt work|switch to work|работа|режим работы|переключиться (?:на|в) (?:режим )?[«\"]?работа[»\"]?)$/i,chatTab:/^(chat|чат)$/i}",
+    "Modes": {
+      "1": {
+        "model": "GPT-6.2 Sol",
+        "level": "high",
+        "label": "Sol · High"
+      },
+      "2": {
+        "model": "GPT-6.2 Astra",
+        "level": "medium",
+        "label": "Astra · Medium"
+      }
+    }
+  },
+  {
+    "Id": "gemini",
+    "Name": "Gemini",
+    "Home": "https://gemini.google.com/app",
+    "Conversation": "\\/(?:app|gem\\/[^/]+)\\/[a-z0-9_-]{6,}\\/?$",
+    "Selectors": "{...{\"id\":\"gemini\",\"picker\":[\"bard-mode-switcher button\",\"button[data-test-id=\\\"bard-mode-menu-button\\\"]\",\"button[data-testid*=\\\"model-selector\\\"]\",\"button[data-test-id*=\\\"model-selector\\\"]\",\"button[aria-haspopup][aria-label*=\\\"model\\\" i]\",\"button[aria-haspopup][aria-label*=\\\"модел\\\" i]\"],\"thinking\":[\"button[data-thinking-level]\",\"button[data-testid*=\\\"thinking-level\\\"]\",\"button[data-test-id*=\\\"thinking-level\\\"]\",\"button[aria-haspopup][aria-label*=\\\"thinking\\\" i]\",\"button[aria-haspopup][aria-label*=\\\"мышлен\\\" i]\"],\"input\":[\"rich-textarea [contenteditable=true]\",\".ql-editor[contenteditable=true]\",\"[contenteditable=true][role=\\\"textbox\\\"]\"],\"send\":[\"button[aria-label=\\\"Send message\\\"]\",\"button[aria-label=\\\"Отправить сообщение\\\"]\",\"button.send-button\"],\"stop\":[\"button[aria-label*=\\\"Stop response\\\" i]\",\"button[aria-label*=\\\"Остановить\\\" i]\",\"button.stop-button\"],\"userMsg\":\"user-query, [data-testid=\\\"user-query\\\"]\"},pickerText:/^(?:авто|быстр|(?:auto|fast|(?:gemini\\s*)?(?:4\\s*)?(?:neon|hydrogen|carbon)|pro)\\b)/i}",
+    "Modes": {
+      "1": {
+        "model": "Gemini 4 Neon",
+        "level": "medium",
+        "label": "Neon · Medium"
+      },
+      "2": {
+        "model": "Gemini 4 Neon",
+        "level": "high",
+        "label": "Neon · High"
+      }
+    }
+  },
+  {
+    "Id": "claude",
+    "Name": "Claude",
+    "Home": "https://claude.ai/new",
+    "Conversation": "\\/chat\\/[0-9a-f-]{36}\\/?$",
+    "Selectors": "{...{\"id\":\"claude\",\"picker\":[\"button[data-testid=\\\"model-selector-dropdown\\\"]\",\"button[aria-label*=\\\"model\\\" i][aria-haspopup]\"],\"input\":[\"div.ProseMirror[contenteditable=true]\",\"[data-testid=\\\"chat-input\\\"][contenteditable=true]\",\"fieldset [contenteditable=true]\"],\"send\":[\"button[aria-label=\\\"Send message\\\"]\",\"button[aria-label=\\\"Send Message\\\"]\",\"fieldset button[aria-label*=\\\"Отправить\\\" i]\"],\"stop\":[\"button[aria-label=\\\"Stop response\\\"]\",\"fieldset button[aria-label*=\\\"Stop\\\" i]\",\"button[aria-label*=\\\"Остановить\\\" i]\"],\"userMsg\":\"[data-testid=\\\"user-message\\\"], [data-user-message], .font-user-message\"},pickerText:/^(?:claude\\s*)?(?:opus|sonnet|haiku|fable)\\b/i}",
+    "Modes": {
+      "1": {
+        "model": "Opus 5.5",
+        "level": "high",
+        "label": "Opus 5.5 · High"
+      },
+      "2": {
+        "model": "Opus 5.5",
+        "level": "xhigh",
+        "label": "Opus 5.5 · XHigh"
+      }
+    }
+  }
+]
