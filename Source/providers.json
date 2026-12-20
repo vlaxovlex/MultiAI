@@ -9,12 +9,12 @@
       "1": {
         "model": "GPT-6.2 Sol",
         "level": "high",
-        "label": "Sol · High"
+        "label": "6.2 Sol · High"
       },
       "2": {
-        "model": "GPT-6.2 Astra",
+        "model": "GPT-6.3 Astra",
         "level": "medium",
-        "label": "Astra · Medium"
+        "label": "6.3 Astra · Medium"
       }
     }
   },

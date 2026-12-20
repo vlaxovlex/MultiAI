@@ -1,4 +1,4 @@
-(async (site, preset, action, prompt, conversation, attachment = null) => {
+(async (site, preset, action, prompt, attachment = null) => {
   const sleep = (ms) => new Promise(resolve => setTimeout(resolve, ms));
   // ---------- DOM-хелперы ----------
 
@@ -455,7 +455,7 @@
     pickerMenus().map((m) => m.querySelector('[data-model-picker-view-toggle]')).find((el) => el && isVisible(el) && !isInert(el)) ||
     findItem(VIEW_TOGGLE);
 
-  // ----- ChatGPT: вкладка «Работа» (Work) -----
+  // ----- ChatGPT -----
   const isActiveTab = (el) => ['aria-selected', 'aria-pressed', 'aria-checked'].some((a) => el.getAttribute(a) === 'true') ||
     el.getAttribute('aria-current') === 'page' || /^(active|on|checked|selected)$/.test(el.getAttribute('data-state') || '');
 
@@ -468,14 +468,6 @@
     // Сначала — настоящие вкладки и переключатели, потом обычные кнопки и ссылки
     return [...document.querySelectorAll('[role="tab"], [role="radio"], [role="tablist"] button, [role="radiogroup"] button')].find(ok) ||
       [...document.querySelectorAll('button[aria-pressed], button, a[href^="/work"], a[href="/w"], [role="menuitemradio"]')].find(ok) || null;
-  }
-
-  async function ensureMode(mode) {
-    const tab = findModeTab(mode);
-    if (!tab) return false;
-    if (isActiveTab(tab)) return true;
-    press(tab);
-    await waitFor(() => { const t2 = findModeTab(mode); return t2 && isActiveTab(t2); }, 1300, 50);
   }
 
   // Уровень рассуждений, если он выбирается не ползунком, а пунктом меню или отдельной кнопкой
@@ -510,10 +502,8 @@
   }
 
   async function presetChatGPT(p) {
-    if (!conversation && !selectedChatGptModel(p) && !queryFirst(document, ['button[data-codex-intelligence-trigger]']))
-      await ensureMode('work');
     const trigger = await waitFor(findPicker, 4000, 80);
-    if (!trigger) fail('Кнопка выбора модели не найдена. Для Astra и Sol откройте «Работу».');
+    if (!trigger) fail('Кнопка выбора модели не найдена в текущем чате ChatGPT.');
     if (selectedChatGptModel(p) && effortIdOf(chatgptEffort()) === p.effortId) return;
     if (!(await openPicker(trigger))) fail('меню моделей не открылось');
 
@@ -711,7 +701,8 @@
   }
 
 
-  const model = (name) => new RegExp('^(?:GPT[-\\s]?)?' + name.replaceAll('.', '\\.') + '\\b', 'i');
+  const chatGptModels = ['6.2 Sol', '6.3 Astra'];
+  const model = (name) => new RegExp('^(?:GPT[-\\s]?)?' + name.replaceAll('.', '\\.') + '\\b(?![\\s·–—-]+Work\\b)', 'i');
   const levels = {
     medium: /^(medium|средн)/i,
     high: /^(high|высок)/i,
@@ -816,7 +807,7 @@
 
   async function apply() {
     const p = {effortId: preset.level, effort: levels[preset.level]};
-    if (site.id === 'chatgpt') return presetChatGPT({...p, work: true, model: [model(preset.model.replace('GPT-', ''))]});
+    if (site.id === 'chatgpt') return presetChatGPT({...p, model: [model(preset.model.replace('GPT-', ''))]});
     if (site.id === 'claude') return presetClaude({...p, modelId: 'claude-opus-5-5', model: [/^(?:claude\s+)?opus\s*5[.,]5(?!\d)/i]});
     return presetGemini(preset);
   }
@@ -825,7 +816,7 @@
     if (site.id === 'gemini') return geminiSelection();
     let name, level;
     if (site.id === 'chatgpt') {
-      name = ['6.2 Sol', '6.2 Astra'].find(value => selectedChatGptModel({ model: [model(value)] }));
+      name = chatGptModels.find(value => selectedChatGptModel({ model: [model(value)] }));
       level = effortIdOf(chatgptEffort());
     } else if (claudeModelMatches({ model: [/^(?:claude\s+)?opus\s*5[.,]5(?!\d)/i] })) {
       name = 'Opus 5.5';
@@ -833,7 +824,7 @@
     }
     if (!name || !levels[level]) return null;
     const label = level === 'xhigh' ? 'XHigh' : level[0].toUpperCase() + level.slice(1);
-    return { model: site.id === 'chatgpt' ? 'GPT-' + name : name, level, label: name.replace(/^6\.2 /, '') + ' · ' + label };
+    return { model: site.id === 'chatgpt' ? 'GPT-' + name : name, level, label: name + ' · ' + label };
   }
 
   const imageExtensions = /\.(apng|avif|bmp|gif|heic|heif|ico|jpe?g|png|svg|tiff?|webp)$/i;

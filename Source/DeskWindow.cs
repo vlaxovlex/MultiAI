@@ -469,7 +469,18 @@ namespace MultiAI
             Arrange();
         }
 
-        private Preset PresetFor(ModelPane pane) => panePresets.TryGetValue(pane, out var preset) ? preset : pane.Service.Modes[mode];
+        private Preset PresetFor(ModelPane pane)
+        {
+            var service = pane.Service;
+            if (!panePresets.TryGetValue(pane, out var saved)) return service.Modes[mode];
+            if (service.Id != "chatgpt") return saved;
+
+            var current = service.Modes.Values.FirstOrDefault(preset =>
+                string.Equals(preset.model, saved.model, StringComparison.OrdinalIgnoreCase));
+            if (current != null) return current;
+            if (string.Equals(saved.model, "GPT-6.2 Astra", StringComparison.OrdinalIgnoreCase)) return service.Modes["2"];
+            return service.Modes[mode];
+        }
 
         private void SetActive(ModelPane pane, bool focus)
         {

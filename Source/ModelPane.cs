@@ -435,11 +435,8 @@ namespace MultiAI
         private async Task<EvaluationResult> Evaluate(PageContext page, Preset preset, string action, string prompt,
             object attachment = null, bool returnByValue = true)
         {
-            var url = page.Frame.url;
-            var inChat = Service.Chat(url) != null ||
-                (Service.Id == "chatgpt" && new Uri(url).AbsolutePath.StartsWith("/c/local-", StringComparison.OrdinalIgnoreCase));
             var arguments = string.Join(",", Workspace.Json.Serialize(preset), Workspace.Json.Serialize(action),
-                Workspace.Json.Serialize(prompt), Workspace.Json.Serialize(inChat), Workspace.Json.Serialize(attachment));
+                Workspace.Json.Serialize(prompt), Workspace.Json.Serialize(attachment));
             var code = "location.origin === " + Workspace.Json.Serialize(Service.Origin) +
                 " ? (" + Agent + ")(" + Service.Selectors + "," + arguments + ") : null";
             var running = DevTools("Runtime.evaluate",
