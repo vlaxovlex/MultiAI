@@ -13,6 +13,7 @@
 - Файлы можно прикрепить скрепкой или перетащить в поле ввода
 - История открывает сохраненные диалоги
 - При запуске приложение восстанавливает режим, набор вкладок и модели, сохраненные при закрытии
+- Режим 1 выбирает GPT-6.2 Sol с уровнем High, а режим 2 выбирает GPT-6.3 Astra с уровнем Medium
 
 ## Как устроено
 
@@ -24,7 +25,7 @@
 
 ## Установка
 
-Нужны Windows x64, .NET Framework 4.8 и Microsoft Edge WebView2 Runtime. Распакуйте MultiAI-3.0.0-Windows-x64.zip в одну папку и запустите Install-MultiAI.cmd. После установки откройте ярлык Multi AI Desk
+Нужны Windows x64, .NET Framework 4.8 и Microsoft Edge WebView2 Runtime. Распакуйте [MultiAI-3.0.1-Windows-x64.zip](https://github.com/vlaxovlex/MultiAI/releases/download/v3.0.1/MultiAI-3.0.1-Windows-x64.zip) в одну папку и запустите Install-MultiAI.cmd. После установки откройте ярлык Multi AI Desk
 
 Можно также запустить MultiAI.exe прямо из распакованной папки
 
