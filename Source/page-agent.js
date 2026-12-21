@@ -576,6 +576,11 @@
   }
 
   const CLAUDE_EFFORT_ROW = /^(?:(?:thinking|reasoning)\s+)?effort\b|^(усили|уровень (рассужд|усили)|рассуждени|интенсивност)/i;
+  const claudeOpus = {
+    name: 'Opus 5.6',
+    modelId: 'claude-opus-5-6',
+    model: [/^(?:claude\s+)?opus\s*5[.,]6(?!\d)/i]
+  };
 
   function claudeEffortId(label) {
     const value = (label || '').replace(/\s+/g, ' ').trim().toLowerCase();
@@ -606,7 +611,7 @@
         const id = claudeEffortId(trigger.getAttribute(attr));
         if (id) return id;
       }
-      // Например: «Claude Opus 5.5 · High». Название модели не содержит уровня.
+      // Текст кнопки содержит название модели и текущий уровень.
       const label = textOf(trigger) + ' ' + (trigger.getAttribute('aria-label') || '');
       const tail = label.replace(/^(?:claude\s+)?(?:opus|sonnet|haiku)\s*[\d.,]+\s*[·,–—-]?\s*/i, '');
       const id = claudeEffortId(tail);
@@ -689,9 +694,9 @@
         const more = findItem([/^(more models|other models|другие модели|ещ[её] модели|больше моделей)/i], { roots: claudeMenus() });
         if (more) item = await openSubmenu(more, findModel);
       }
-      if (!item) fail('Claude: Opus 5.5 не найден в меню');
+      if (!item) fail('Claude: ' + p.name + ' не найден в меню');
       await pickAndWait(item);
-      if (!(await waitFor(() => claudeModelMatches(p), 2500, 60))) fail('Claude: выбор Opus 5.5 не подтверждён');
+      if (!(await waitFor(() => claudeModelMatches(p), 2500, 60))) fail('Claude: выбор ' + p.name + ' не подтверждён');
     }
     if (p.effortId) {
       if (!pickerOpen() && !(await openPicker(findPicker() || trigger))) fail('Claude: меню Effort не открылось');
@@ -808,7 +813,7 @@
   async function apply() {
     const p = {effortId: preset.level, effort: levels[preset.level]};
     if (site.id === 'chatgpt') return presetChatGPT({...p, model: [model(preset.model.replace('GPT-', ''))]});
-    if (site.id === 'claude') return presetClaude({...p, modelId: 'claude-opus-5-5', model: [/^(?:claude\s+)?opus\s*5[.,]5(?!\d)/i]});
+    if (site.id === 'claude') return presetClaude({...p, ...claudeOpus});
     return presetGemini(preset);
   }
 
@@ -818,8 +823,8 @@
     if (site.id === 'chatgpt') {
       name = chatGptModels.find(value => selectedChatGptModel({ model: [model(value)] }));
       level = effortIdOf(chatgptEffort());
-    } else if (claudeModelMatches({ model: [/^(?:claude\s+)?opus\s*5[.,]5(?!\d)/i] })) {
-      name = 'Opus 5.5';
+    } else if (claudeModelMatches(claudeOpus)) {
+      name = claudeOpus.name;
       level = claudeCurrentEffort();
     }
     if (!name || !levels[level]) return null;

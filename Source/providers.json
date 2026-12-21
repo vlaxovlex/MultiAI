@@ -45,14 +45,14 @@
     "Selectors": "{...{\"id\":\"claude\",\"picker\":[\"button[data-testid=\\\"model-selector-dropdown\\\"]\",\"button[aria-label*=\\\"model\\\" i][aria-haspopup]\"],\"input\":[\"div.ProseMirror[contenteditable=true]\",\"[data-testid=\\\"chat-input\\\"][contenteditable=true]\",\"fieldset [contenteditable=true]\"],\"send\":[\"button[aria-label=\\\"Send message\\\"]\",\"button[aria-label=\\\"Send Message\\\"]\",\"fieldset button[aria-label*=\\\"Отправить\\\" i]\"],\"stop\":[\"button[aria-label=\\\"Stop response\\\"]\",\"fieldset button[aria-label*=\\\"Stop\\\" i]\",\"button[aria-label*=\\\"Остановить\\\" i]\"],\"userMsg\":\"[data-testid=\\\"user-message\\\"], [data-user-message], .font-user-message\"},pickerText:/^(?:claude\\s*)?(?:opus|sonnet|haiku|fable)\\b/i}",
     "Modes": {
       "1": {
-        "model": "Opus 5.5",
+        "model": "Opus 5.6",
         "level": "high",
-        "label": "Opus 5.5 · High"
+        "label": "Opus 5.6 · High"
       },
       "2": {
-        "model": "Opus 5.5",
+        "model": "Opus 5.6",
         "level": "xhigh",
-        "label": "Opus 5.5 · XHigh"
+        "label": "Opus 5.6 · XHigh"
       }
     }
   }

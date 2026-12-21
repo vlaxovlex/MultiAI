@@ -473,6 +473,8 @@ namespace MultiAI
         {
             var service = pane.Service;
             if (!panePresets.TryGetValue(pane, out var saved)) return service.Modes[mode];
+            if (service.Id == "claude" && string.Equals(saved.model, "Opus 5.5", StringComparison.OrdinalIgnoreCase))
+                return service.Modes.Values.FirstOrDefault(preset => preset.level == saved.level) ?? service.Modes[mode];
             if (service.Id != "chatgpt") return saved;
 
             var current = service.Modes.Values.FirstOrDefault(preset =>
